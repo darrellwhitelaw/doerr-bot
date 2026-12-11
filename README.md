@@ -23,6 +23,7 @@ Grounded entirely in Doerr's book *Measure What Matters*. Coaches in his actual 
 
 Every session ends with tangible artifacts, not just advice:
 - Formatted OKR document (Word)
+- OKR site for the team: one self-contained HTML page with a quarter switcher, objectives and live KR numbers, check-in log, grading and a Doerr-style audit. Neutral styling you re-skin with design tokens
 - OKR tracking spreadsheet with dashboard, weekly check-in logs, and grading sections
 - North Star Metrics doc (when long-term targets surface)
 - Multi-quarter Roadmap (when vision milestones surface)
@@ -67,6 +68,9 @@ The skill activates automatically when you mention OKRs, objectives and key resu
 ```
 doerr-bot/
 ├── SKILL.md                              # Core coaching instructions + Doerr's voice
+├── assets/
+│   ├── okr-site-template.html            # OKR site template; design tokens at the top
+│   └── example-okrs.json                 # Complete two-quarter example config
 ├── references/
 │   ├── doerr-methodology.md              # Complete OKR system: definitions, superpowers,
 │   │                                     # traps, litmus tests, scoring, cascading, CFRs
@@ -77,6 +81,7 @@ doerr-bot/
 │   └── cfr-coaching.md                   # Weekly check-in format, feedback principles,
 │                                         # recognition framework, monthly review structure
 └── scripts/
+    ├── generate_okr_site.py              # Generates the OKR site from JSON
     └── generate_tracker.py               # Generates OKR tracking spreadsheet from JSON
 ```
 

@@ -1,0 +1,93 @@
+{
+  "company_name": "Fernwood",
+  "subtitle": "Company-level OKRs.",
+  "footer_note": "Internal",
+  "checkin_cadence": "Monthly",
+  "default_quarter": "q3-2026",
+  "quarters": [
+    {
+      "id": "q2-2026", "label": "Q2 2026",
+      "eyebrow": "Q2 2026 — April through June",
+      "theme": "Find the teams who can't work without it.",
+      "badges": [{"dot": "green", "text": "Closed & graded · Jul 6 review"}, {"text": "3 Objectives · 8 Key Results"}, {"text": "Quarter average 0.83"}, {"text": "4 complete · 2 partial · 2 rolled → Q3"}],
+      "review": {"label": "Quarter review", "sub": "Jul 6", "headline": "The partners are in. Their engineers still rewrite too much.",
+        "points": [
+          {"bold": "Twelve design partners signed and nine using it weekly. ", "text": "The demand question is answered."},
+          {"bold": "Merge rate reached 34% against a 40% stretch. ", "text": "0.7 on an aspirational goal is right where it should land. It rolls into Q3 as committed."},
+          {"bold": "Time to first PR missed badly at 22 minutes. ", "text": "Postmortem done; the fix is reserved capacity, not a bigger model."}]},
+      "objectives": [
+        {"id": 1, "title": "Twelve design partners using the agent every week", "type": "Committed", "owner": "Dev Patel",
+         "keyResults": [
+          {"id": "1.1", "text": "12 design partners signed by May 31", "due": "May 31", "owner": "Dev", "start": "4", "current": "12", "target": "12", "status": "done", "score": 1.0, "evidence": "Twelfth signed May 28"},
+          {"id": "1.2", "text": "10 of 12 partners use the agent every week in June", "due": "Jun 30", "owner": "Dev", "start": "2", "current": "9", "target": "10", "status": "partial", "score": 0.8, "evidence": "Nine weekly in June; one partner paused for a reorg"},
+          {"id": "1.3", "text": "The agent opens 500 PRs across partner repos", "due": "Jun 30", "owner": "Maya", "start": "60", "current": "640", "target": "500", "status": "done", "score": 1.0, "evidence": "640 PRs opened"}]},
+        {"id": 2, "title": "Fund the push to revenue", "type": "Committed", "owner": "Dev Patel",
+         "keyResults": [
+          {"id": "2.1", "text": "$3M seed extension closes by Jun 30", "due": "Jun 30", "owner": "Dev", "start": "$0", "current": "$2.5M", "target": "$3M", "status": "partial", "score": 0.8, "evidence": "$2.5M closed; chose not to chase the last $500K"},
+          {"id": "2.2", "text": "Data room diligence-ready by May 15", "due": "May 15", "owner": "Ana", "current": "Ready May 9", "target": "May 15", "status": "done", "score": 1.0, "evidence": "Ready May 9"}]},
+        {"id": 3, "title": "Agent PRs good enough to merge as written", "type": "Aspirational", "owner": "Maya Chen",
+         "keyResults": [
+          {"id": "3.1", "text": "Merged-without-edits rate from 12% to 40%", "due": "Jun 30", "owner": "Maya", "start": "12%", "current": "34%", "target": "40%", "status": "rolled", "rolledTo": "Q3", "stretch": true, "score": 0.7, "evidence": "34%. Rolled to Q3 as committed, with a new plan"},
+          {"id": "3.2", "text": "A 1,200-task eval benchmark grades every release", "due": "May 31", "owner": "Leo", "current": "Live", "target": "Live", "status": "done", "score": 1.0, "evidence": "Live, grading every release"},
+          {"id": "3.3", "text": "p95 time to first PR under 10 minutes", "due": "Jun 30", "owner": "Sam", "start": "31 min", "current": "22 min", "target": "10 min", "status": "rolled", "rolledTo": "Q3", "score": 0.3, "evidence": "22 min. Postmortem: queueing, not model speed"}]}
+      ],
+      "checkins": [
+        {"month": "May 1", "changed": ["Eval benchmark live at 1,200 tasks", "Merge rate 12% → 26%"], "blockers": ["Two partners waiting on security review"], "actions": ["Ship the SOC 2 bridge letter · Ana"]},
+        {"month": "June 2", "changed": ["Twelfth partner signed; nine weekly active", "$2.5M committed on the extension"], "blockers": ["Time to first PR stuck above 20 minutes"], "actions": ["Postmortem on queueing · Sam"]}
+      ],
+      "audit": {"subtitle": "doerr-bot's review of how Q2 went, written after grading.",
+        "verdict": "You answered the question that mattered: will teams use it? Twelve partners and nine weekly users says yes. The miss on time-to-PR is the kind I want to see dissected, and you did. Now carry the merge-rate goal into Q3 as committed, and change the plan, not just the date.",
+        "objectives": [
+          {"id": 3, "title": "Agent PRs good enough to merge as written", "meta": "Aspirational · Maya Chen", "intro": "Labelled aspirational before the quarter started, which is exactly right for a number nobody had hit before.",
+           "krs": [{"id": "3.1", "title": "Merged-without-edits rate from 12% to 40%", "commentary": "A 0.7 on a stretch goal is a win. Don't let anyone call it a miss."},
+                   {"id": "3.3", "title": "p95 time to first PR under 10 minutes", "commentary": "A 0.3, written down and explained. That's the culture you want."}],
+           "flag": "Rolling 3.1 into Q3 as committed only works if the plan changes. Name what's different."}],
+        "getsRight": ["Honest grading: a 0.3 written down, explained and fixed", "The rolled goal came back with a new plan", "The data room was ready before anyone asked"],
+        "watch": ["Nine of twelve partners weekly is demand, not revenue. Q3 has to convert them", "Don't let the stretch goal turn committed without changing the plan"],
+        "closing": "Ideas are easy. Execution is everything. Go do it."}
+    },
+    {
+      "id": "q3-2026", "label": "Q3 2026",
+      "eyebrow": "Q3 2026 — July through September",
+      "theme": "Prove the agent earns its seat.",
+      "review": {"label": "Planning session", "sub": "Jul 1", "headline": "Three objectives, not five. One stretch, labelled.",
+        "points": [
+          {"bold": "Cut enterprise SSO. ", "text": "It's business as usual for a team selling to companies; it's on the roadmap, not in the OKRs."},
+          {"bold": "Rolled the merge-rate goal from Q2 with a new plan, not just a new date: ", "text": "match each repo's test style before opening a PR."},
+          {"bold": "Made unit cost aspirational. ", "text": "0.7 is a win, and nobody trades away quality to hit it."}]},
+      "objectives": [
+        {"id": 1, "title": "Teams trust the agent's pull requests enough to merge them as written", "type": "Committed", "owner": "Maya Chen", "support": "Evals, Research", "note": "Partners whose engineers rewrite the agent's PRs are the ones who don't convert. Trust is the product.",
+         "keyResults": [
+          {"id": "1.1", "text": "Agent PRs merged without human edits rise from 34% to 60%", "due": "Sep 30", "owner": "Maya", "start": "34%", "current": "48%", "target": "60%", "status": "green"},
+          {"id": "1.2", "text": "Every release passes 92% or more of the eval benchmark", "due": "Sep 30", "owner": "Leo", "start": "85%", "current": "90%", "target": "92%", "status": "yellow"},
+          {"id": "1.3", "text": "Reverted agent PRs stay under 1% of merged PRs", "due": "Sep 30", "owner": "Leo", "start": "1.8%", "current": "0.6%", "target": "< 1%", "status": "green"}]},
+        {"id": 2, "title": "Turn design partners into paying customers", "type": "Committed", "owner": "Dev Patel", "support": "Developer success",
+         "keyResults": [
+          {"id": "2.1", "text": "8 of 12 design partners sign paid annual contracts", "due": "Sep 30", "owner": "Dev", "start": "0", "current": "3", "target": "8", "status": "yellow"},
+          {"id": "2.2", "text": "ARR grows from $0 to $600K", "due": "Sep 30", "owner": "Dev", "start": "$0", "current": "$210K", "target": "$600K", "status": "yellow"},
+          {"id": "2.3", "text": "No converted partner reduces seats in its first 90 days", "due": "Sep 30", "owner": "Ana", "current": "0 of 3", "target": "0", "status": "green"}]},
+        {"id": 3, "title": "Run the agent at a cost that makes the business work", "type": "Aspirational", "owner": "Sam Ortiz", "support": "Research",
+         "keyResults": [
+          {"id": "3.1", "text": "Inference cost per merged PR falls from $4.10 to $1.50", "due": "Sep 30", "owner": "Sam", "start": "$4.10", "current": "$2.70", "target": "$1.50", "status": "yellow", "stretch": true},
+          {"id": "3.2", "text": "p95 time from ticket to first PR under 10 minutes", "due": "Aug 31", "owner": "Sam", "start": "22 min", "current": "14 min", "target": "10 min", "status": "red"}]}
+      ],
+      "checkins": [
+        {"month": "July 1", "changed": ["Q3 OKRs set; three objectives, one stretch", "Merge rate 34% → 41% in the first week of the new planner"], "blockers": ["Eval benchmark misses monorepo cases"], "actions": ["Add 200 monorepo tasks to the benchmark · Leo"]},
+        {"month": "August 3", "changed": ["Merge rate 41% → 48% after test-style matching shipped", "3 partners signed; $210K ARR", "Cost per merged PR down to $2.70"], "blockers": ["p95 time-to-PR at 14 min: queueing during US mornings", "Legal review at two partners runs past six weeks"], "actions": ["Reserve capacity 9–11am PT · Sam", "Offer standard contract paper to every partner · Dev"]},
+        {"month": "September 1", "note": "Next full-team review."}
+      ],
+      "audit": {"subtitle": "doerr-bot's independent review of the Q3 set, written at planning and kept on the page all quarter.",
+        "verdict": "This is a set I'd sign. You cut from five objectives to three, you put a number on every key result, and you paired your two speed goals with a quality check. My one worry: two of your three objectives depend on the same engineers. Watch that weekly.",
+        "objectives": [
+          {"id": 1, "title": "Teams trust the agent's pull requests enough to merge them as written", "meta": "Committed · Maya Chen", "intro": "The best objective on the page. It names what the customer feels, not what you'll ship.",
+           "krs": [{"id": "1.1", "title": "Merged without edits: 34% to 60%", "commentary": "Strong. A number, a baseline and a date, and it measures what the customer feels."},
+                   {"id": "1.3", "title": "Reverted agent PRs under 1%", "commentary": "This is the pairing that keeps 1.1 honest. Nobody hits the merge rate by merging PRs that get reverted."}]},
+          {"id": 3, "title": "Run the agent at a cost that makes the business work", "meta": "Aspirational · Sam Ortiz", "intro": "Labelled aspirational, which is right for a number that depends on research.",
+           "krs": [{"id": "3.2", "title": "p95 time to first PR under 10 minutes", "commentary": "Off track in week five. Decide now whether it's a planning problem or an execution problem. They have different fixes."}],
+           "flag": "KR 3.2 rolled over from Q2 once already. If only the date changed, nothing you learned has been applied."}],
+        "getsRight": ["One accountable owner per objective, with the support team named", "Every speed target paired with a quality check", "Committed and aspirational decided before the quarter, not after"],
+        "watch": ["Most of these key results land on Sep 30. Pull milestones into August so you find out in week six, not week thirteen", "KR 2.1 depends on partners' legal reviews, which you don't control. Start the paperwork in July, not September"],
+        "closing": "Ideas are easy. Execution is everything. Go do it."}
+    }
+  ]
+}

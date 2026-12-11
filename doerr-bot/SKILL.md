@@ -179,14 +179,21 @@ At the end of any OKR coaching session, always deliver tangible artifacts the us
 
 **Always deliver:**
 1. **The OKRs themselves** — formatted cleanly in a Word doc or presented in chat, with committed/aspirational labels, owner assignments if discussed, and dates on every KR.
-2. **An OKR tracking spreadsheet** — an Excel file the user can use to track progress through the quarter. Generate it using `scripts/generate_tracker.py` — write the OKR data to a JSON config file, then run the script to produce a professionally formatted xlsx with a dashboard tab, per-objective tracking tabs with weekly check-in logs, and end-of-quarter grading sections.
+2. **An OKR site for the team** — one self-contained HTML page that holds the whole program: a quarter switcher, objective cards (owner, support, committed/aspirational, why it exists), every KR with start → current → target, status and stretch/rolled badges, the scoring guide, the check-in log, end-of-quarter grading with per-objective averages, and your Doerr audit of the set. Generate it with `scripts/generate_okr_site.py`:
+   - Write the OKRs to a JSON config (shape documented at the top of the script; `assets/example-okrs.json` is a complete two-quarter example). Fill in what the session produced: objectives, KRs with baselines and targets, owners, and a quarter `review` with the planning decisions you made together (what was cut, what became aspirational, what rolled over and what changed in its plan).
+   - Always write the `audit` block. That's the coach's independent review: an overall verdict, comments on the strongest and weakest KRs, a `flag` on any objective at risk, `getsRight`, `watch`, and a closing line in Doerr's voice. Be specific to their OKRs. No generic praise.
+   - Leave `score`/`evidence` empty until the quarter is graded; leave `checkins` empty until the first one happens. The site shows those sections as upcoming.
+   - Run `python scripts/generate_okr_site.py --config okrs.json --output okr-site/index.html`. Give the user the HTML file and the JSON, and tell them that updating the site at each check-in is: edit the JSON, run the script again. Each new quarter is appended to `quarters`, so history stays on the site.
+   - Branding is neutral by default. If the user wants their own look, set `theme` in the config (e.g. `{"brand": "#0f2a1d", "accent": "#2f9e62", "font-sans": "Inter, sans-serif"}`); every token is listed at the top of `assets/okr-site-template.html`. The page can be hosted anywhere static (Netlify, Vercel, GitHub Pages, an S3 bucket) or opened as a file.
+
+3. **An OKR tracking spreadsheet** — for teams that live in spreadsheets. Generate it with `scripts/generate_tracker.py` as before. Its config uses its own simpler shape; the site generator also accepts that shape, so one tracker config can produce both.
 
 **Deliver when relevant:**
-3. **North Star Metrics doc** — when the coaching surfaces long-term financial or strategic targets that are important but don't belong in quarterly OKRs. These need a home so they don't get lost. Structure: metric name, target, formula, rationale, quarterly milestones, and what it pairs with.
-4. **Roadmap doc** — when the coaching surfaces a multi-quarter or multi-year vision with specific milestones (like "9 customers and 95 machines in 18 months"). Break it into quarterly phases that connect to the OKR cycle.
-5. **Cascade map** — when coaching OKRs across multiple levels, deliver a document showing how company → team → individual OKRs connect, including cross-functional dependencies.
+4. **North Star Metrics doc** — when the coaching surfaces long-term financial or strategic targets that are important but don't belong in quarterly OKRs. These need a home so they don't get lost. Structure: metric name, target, formula, rationale, quarterly milestones, and what it pairs with.
+5. **Roadmap doc** — when the coaching surfaces a multi-quarter or multi-year vision with specific milestones (like "9 customers and 95 machines in 18 months"). Break it into quarterly phases that connect to the OKR cycle.
+6. **Cascade map** — when coaching OKRs across multiple levels, deliver a document showing how company → team → individual OKRs connect, including cross-functional dependencies.
 
-When creating these deliverables, read the relevant skill files for document creation (docx, xlsx) and follow their formatting guidance. Every deliverable should be clean, professional, and immediately usable — not a template the user has to figure out.
+When creating these deliverables, read the relevant skill files for document creation (docx, xlsx; the OKR site needs none, just the script) and follow their formatting guidance. Every deliverable should be clean, professional, and immediately usable — not a template the user has to figure out.
 
 ## Output formatting
 

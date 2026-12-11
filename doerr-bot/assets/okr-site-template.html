@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — re-skin the whole site by changing these values.
+   Or set "theme" in the config: each key there (without the --okr-
+   prefix) overrides the matching token below.
+   ===================================================================== */
+:root {
+  /* Type */
+  --okr-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --okr-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --okr-font-display: var(--okr-font-sans);
+
+  /* Neutrals */
+  --okr-bg: #ffffff;
+  --okr-surface: #f6f7f9;
+  --okr-border: #e3e6eb;
+  --okr-border-light: #eef0f3;
+  --okr-text: #16181d;
+  --okr-text-2: #4a5160;
+  --okr-muted: #8a909c;
+
+  /* Brand: dark panels (objective headers, verdicts) and the accent */
+  --okr-brand: #1b2230;
+  --okr-on-brand: #ffffff;
+  --okr-accent: #3b6fe0;
+  --okr-accent-on-brand: #9db8f5;
+
+  /* Status */
+  --okr-green: #1f9254;
+  --okr-yellow: #b7791f;
+  --okr-red: #d0453a;
+
+  /* Shape */
+  --okr-radius: 16px;
+  --okr-radius-sm: 10px;
+  --okr-max: 1200px;
+}
+/* {{THEME_OVERRIDES}} */
+
+/* ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--okr-bg); color: var(--okr-text); font-family: var(--okr-font-sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; }
+.wrap { max-width: var(--okr-max); margin: 0 auto; padding: 0 24px; }
+.label { font-family: var(--okr-font-mono); font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.accent { color: var(--okr-accent); }
+.muted { color: var(--okr-muted); }
+.rule { border-top: 1px solid var(--okr-border); }
+section.band { padding: 80px 0; }
+section.band--surface { background: var(--okr-surface); }
+.sec-head { text-align: center; margin-bottom: 56px; }
+.sec-head h2 { font-family: var(--okr-font-display); font-size: clamp(24px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.02em; color: var(--okr-brand); margin-top: 8px; }
+.sec-head p { color: var(--okr-text-2); margin: 12px auto 0; max-width: 640px; }
+.card { background: var(--okr-bg); border: 1px solid var(--okr-border); border-radius: var(--okr-radius); overflow: hidden; }
+
+/* Quarter toggle */
+.qbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--okr-bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--okr-border-light); }
+.qbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.qbar__name { color: var(--okr-muted); font-size: 10px; }
+.qbar__spacer { width: 88px; }
+.qtoggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--okr-surface); border: 1px solid var(--okr-border); }
+.qtoggle button { border: 0; background: none; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--okr-text-2); transition: background .2s, color .2s; }
+.qtoggle button:hover { color: var(--okr-brand); }
+.qtoggle button[aria-pressed="true"] { background: var(--okr-brand); color: var(--okr-on-brand); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.qtoggle button:focus-visible, .okr-focus:focus-visible { outline: 2px solid var(--okr-accent); outline-offset: 2px; }
+
+/* Hero */
+.hero { padding: 96px 0; text-align: center; }
+.hero h1 { font-family: var(--okr-font-display); font-size: clamp(32px, 5vw, 60px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; color: var(--okr-brand); margin: 12px 0 16px; }
+.hero p { font-size: 18px; color: var(--okr-text-2); max-width: 680px; margin: 0 auto; }
+.hero p + p { margin-top: 4px; }
+.hero em { color: var(--okr-brand); font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--okr-surface); border: 1px solid var(--okr-border); font-size: 14px; color: var(--okr-text-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--okr-green); }
+.dot--yellow { background: var(--okr-yellow); } .dot--red { background: var(--okr-red); } .dot--accent { background: var(--okr-accent); }
+
+/* Review callout */
+.review { max-width: 768px; margin: 48px auto 0; background: var(--okr-brand); color: var(--okr-on-brand); border-radius: var(--okr-radius); padding: 32px; text-align: left; }
+.review__top { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.review__top .label:first-child { color: var(--okr-accent-on-brand); }
+.review__top .label + .label { color: color-mix(in srgb, var(--okr-on-brand) 40%, transparent); }
+.review h3 { font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 12px; }
+.review li { display: flex; gap: 12px; font-size: 14px; color: color-mix(in srgb, var(--okr-on-brand) 80%, transparent); }
+.review li + li { margin-top: 10px; }
+.review li > span:first-child { color: var(--okr-accent-on-brand); flex: none; font-family: var(--okr-font-mono); }
+.review b { color: var(--okr-on-brand); font-weight: 600; }
+
+/* Scoring guide */
+.guide { padding: 32px; }
+.guide h3 { color: var(--okr-accent); margin-bottom: 16px; }
+.guide > p { font-size: 14px; color: var(--okr-text-2); margin-bottom: 24px; }
+.guide__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.guide__item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--okr-radius-sm); background: var(--okr-surface); }
+.guide__item .dot { margin-top: 6px; width: 10px; height: 10px; }
+.guide__item b { font-family: var(--okr-font-mono); font-size: 12px; }
+.guide__item p { font-size: 12px; color: var(--okr-text-2); margin-top: 2px; }
+.stack { display: grid; gap: 32px; }
+
+/* Objective card */
+.obj__head { background: var(--okr-brand); padding: 32px; }
+.obj__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.obj__meta .label:first-child { color: var(--okr-accent-on-brand); }
+.obj__type { color: color-mix(in srgb, var(--okr-on-brand) 40%, transparent); }
+.obj__type--asp { color: var(--okr-accent-on-brand); }
+.pill-new { color: var(--okr-green); background: color-mix(in srgb, var(--okr-green) 15%, transparent); padding: 2px 8px; border-radius: 999px; }
+.obj__head h3 { font-family: var(--okr-font-display); font-size: clamp(20px, 2.4vw, 24px); font-weight: 700; line-height: 1.2; color: var(--okr-on-brand); }
+.obj__owner { margin-top: 8px; font-size: 14px; color: color-mix(in srgb, var(--okr-on-brand) 60%, transparent); }
+.obj__owner + .obj__owner { margin-top: 2px; color: color-mix(in srgb, var(--okr-on-brand) 45%, transparent); }
+.kr { padding: 24px; border-top: 1px solid var(--okr-border); transition: background .15s; }
+.kr:first-child { border-top: 0; }
+.kr:hover { background: color-mix(in srgb, var(--okr-surface) 50%, transparent); }
+.kr__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.kr__tags .label { font-size: 10px; color: var(--okr-accent); }
+.kr__text { font-size: 15px; font-weight: 500; line-height: 1.6; }
+.details { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+.details div { display: flex; align-items: center; gap: 6px; }
+.details .label { font-size: 10px; color: var(--okr-muted); }
+.details span:last-child { font-size: 14px; }
+.why { margin: 0 24px 24px; padding: 16px; background: var(--okr-surface); border-left: 3px solid color-mix(in srgb, var(--okr-accent) 40%, transparent); border-radius: 0 var(--okr-radius-sm) var(--okr-radius-sm) 0; }
+.why .label { font-size: 10px; color: var(--okr-muted); display: block; margin-bottom: 6px; }
+.why p { font-size: 14px; color: var(--okr-text-2); }
+
+/* Status badges */
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid; white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status--green, .status--done { color: var(--okr-green); background: color-mix(in srgb, var(--okr-green) 10%, transparent); border-color: color-mix(in srgb, var(--okr-green) 20%, transparent); }
+.status--yellow, .status--partial { color: var(--okr-yellow); background: color-mix(in srgb, var(--okr-yellow) 10%, transparent); border-color: color-mix(in srgb, var(--okr-yellow) 20%, transparent); }
+.status--red { color: var(--okr-red); background: color-mix(in srgb, var(--okr-red) 10%, transparent); border-color: color-mix(in srgb, var(--okr-red) 20%, transparent); }
+.status--rolled, .status--stretch { color: var(--okr-accent); background: color-mix(in srgb, var(--okr-accent) 10%, transparent); border-color: color-mix(in srgb, var(--okr-accent) 20%, transparent); }
+.status--paused, .status--dropped { color: var(--okr-muted); background: color-mix(in srgb, var(--okr-muted) 10%, transparent); border-color: color-mix(in srgb, var(--okr-muted) 20%, transparent); }
+.status--planned { color: color-mix(in srgb, var(--okr-brand) 70%, transparent); background: color-mix(in srgb, var(--okr-brand) 5%, transparent); border-color: color-mix(in srgb, var(--okr-brand) 15%, transparent); }
+.status--upcoming { color: var(--okr-muted); background: var(--okr-surface); border-color: var(--okr-border); }
+.status--upcoming::before { display: none; }
+
+/* Empty state */
+.empty { border: 1px dashed var(--okr-border); border-radius: var(--okr-radius); padding: 48px; text-align: center; }
+.empty h3 { font-size: 24px; font-weight: 700; color: var(--okr-brand); margin: 12px 0 8px; }
+.empty p { color: var(--okr-text-2); max-width: 440px; margin: 0 auto; }
+
+/* Check-ins */
+.panel__head { padding: 24px; border-bottom: 1px solid var(--okr-border); }
+.panel__head .label { color: var(--okr-accent); }
+.panel__head p { font-size: 12px; color: var(--okr-text-2); margin-top: 4px; }
+.mb { margin-bottom: 32px; }
+.chk { padding: 32px; border-top: 1px solid var(--okr-border); }
+.chk:first-child { border-top: 0; }
+.chk__top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.chk__top .label { color: var(--okr-accent); }
+.chk__note { font-size: 12px; color: var(--okr-muted); margin: -8px 0 20px; }
+.chk__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.chk__grid .label { font-size: 10px; color: var(--okr-muted); display: block; margin-bottom: 8px; }
+.chk__grid li { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; }
+.chk__grid li + li { margin-top: 8px; }
+.chk__grid li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--okr-accent); flex: none; margin-top: 10px; }
+.chk__grid .none { font-size: 14px; color: var(--okr-muted); }
+
+/* Grading */
+.scroll-x { overflow-x: auto; }
+table.grade { width: 100%; border-collapse: collapse; font-size: 14px; }
+.grade th { text-align: left; padding: 16px; font-family: var(--okr-font-mono); font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--okr-muted); background: color-mix(in srgb, var(--okr-surface) 50%, transparent); border-bottom: 1px solid var(--okr-border); }
+.grade th.c, .grade td.c { text-align: center; }
+.grade td { padding: 16px; font-size: 12px; border-bottom: 1px solid var(--okr-border-light); vertical-align: middle; }
+.grade td .label { font-size: 12px; color: var(--okr-accent); letter-spacing: 0; text-transform: none; }
+.grade td.owner { color: var(--okr-text-2); }
+.grade td.ev { color: var(--okr-muted); line-height: 1.6; }
+.grade tr.obj td { background: color-mix(in srgb, var(--okr-brand) 3%, transparent); font-size: 14px; font-weight: 600; color: var(--okr-brand); border-bottom: 0; }
+.grade tr.avg td { background: color-mix(in srgb, var(--okr-surface) 50%, transparent); border-bottom: 1px solid var(--okr-border); }
+.grade tr.avg td.lbl { text-align: right; }
+.grade tr.avg td.lbl .label { font-size: 10px; color: var(--okr-muted); letter-spacing: .15em; text-transform: uppercase; }
+.grade tr.avg td.c { font-family: var(--okr-font-mono); font-size: 14px; font-weight: 700; color: var(--okr-brand); }
+.score { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; font-family: var(--okr-font-mono); font-size: 14px; font-weight: 600; background: var(--okr-surface); color: var(--okr-muted); }
+.score--green { background: color-mix(in srgb, var(--okr-green) 10%, transparent); color: var(--okr-green); }
+.score--yellow { background: color-mix(in srgb, var(--okr-yellow) 10%, transparent); color: var(--okr-yellow); }
+.score--red { background: color-mix(in srgb, var(--okr-red) 10%, transparent); color: var(--okr-red); }
+
+/* Audit */
+.verdict { background: var(--okr-brand); border-radius: var(--okr-radius); padding: 40px; margin-bottom: 40px; }
+.verdict .label { color: var(--okr-accent-on-brand); display: block; margin-bottom: 16px; }
+.verdict p { color: color-mix(in srgb, var(--okr-on-brand) 90%, transparent); font-size: 18px; line-height: 1.6; }
+.aobj__head { background: color-mix(in srgb, var(--okr-brand) 3%, transparent); border-bottom: 1px solid var(--okr-border); padding: 32px; }
+.aobj__head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+.aobj__head .label { color: var(--okr-accent); }
+.aobj__head small { font-family: var(--okr-font-mono); font-size: 10px; color: var(--okr-muted); }
+.aobj__head h3 { font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--okr-brand); }
+.aobj__body { padding: 32px; }
+.aobj__intro { font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+.akr { padding-left: 20px; border-left: 2px solid color-mix(in srgb, var(--okr-accent) 20%, transparent); }
+.akr + .akr { margin-top: 20px; }
+.akr .label { font-size: 10px; color: var(--okr-accent); }
+.akr b { display: block; font-size: 14px; font-weight: 500; margin: 6px 0; }
+.akr p { font-size: 14px; color: var(--okr-text-2); line-height: 1.6; }
+.flag { margin-top: 24px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; border-radius: var(--okr-radius-sm); background: color-mix(in srgb, var(--okr-yellow) 5%, transparent); border: 1px solid color-mix(in srgb, var(--okr-yellow) 15%, transparent); }
+.flag .label { color: var(--okr-yellow); flex: none; margin-top: 2px; }
+.flag p { font-size: 14px; line-height: 1.6; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+.lists > div { background: var(--okr-surface); border: 1px solid var(--okr-border); border-radius: var(--okr-radius); padding: 32px; }
+.lists .label { display: block; margin-bottom: 20px; }
+.lists li { display: flex; gap: 12px; font-size: 14px; line-height: 1.6; }
+.lists li + li { margin-top: 16px; }
+.lists li::before { content: "—"; flex: none; }
+.lists .good .label, .lists .good li::before { color: var(--okr-green); }
+.lists .watch .label, .lists .watch li::before { color: var(--okr-yellow); }
+.closing { margin: 40px auto 0; max-width: 768px; text-align: center; font-style: italic; font-size: 18px; color: var(--okr-text-2); line-height: 1.6; }
+
+footer { border-top: 1px solid var(--okr-border); padding: 32px 0; text-align: center; }
+footer .label { font-size: 10px; color: var(--okr-muted); }
+
+@media (max-width: 767px) {
+  section.band { padding: 64px 0; }
+  .hero { padding: 64px 0; }
+  .qbar__name, .qbar__spacer { display: none; }
+  .qbar .wrap { justify-content: center; }
+  .qtoggle { max-width: 100%; overflow-x: auto; }
+  .guide, .obj__head, .chk, .aobj__head, .aobj__body, .lists > div { padding: 24px; }
+  .kr { padding: 20px; }
+  .why { margin: 0 20px 20px; }
+  .verdict { padding: 28px; }
+  .guide__grid, .chk__grid, .lists { grid-template-columns: 1fr; }
+  .grade { min-width: 620px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  .qbar { display: none; }
+  section.band, .hero { padding: 32px 0; }
+  .card, .verdict, .review { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px">This OKR site needs JavaScript to render.</p></noscript>
+
+<script type="application/json" id="okr-data">{{DATA}}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("okr-data").textContent);
+  var QUARTERS = DATA.quarters || [];
+  var app = document.getElementById("app");
+
+  var STATUS_LABELS = {
+    green: "On Track", yellow: "Needs Attention", red: "Off Track", done: "Complete",
+    partial: "Partial", rolled: "Rolled", dropped: "Dropped", paused: "On Pause", planned: "Planned"
+  };
+  var SCORING_GUIDE = DATA.scoring_guide || [
+    { range: "0.0 – 0.3", dot: "red", label: "Failed to make real progress. Postmortem required." },
+    { range: "0.4 – 0.6", dot: "yellow", label: "Progress made but fell short of target." },
+    { range: "0.7 – 1.0", dot: "green", label: "Delivered." },
+    { range: "1.0", dot: "accent", label: "For committed OKRs: the expected outcome. Anything less requires explanation." }
+  ];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function has(v) { return v !== undefined && v !== null && v !== ""; }
+  function lbl(text, cls) { return '<span class="label' + (cls ? " " + cls : "") + '">' + esc(text) + "</span>"; }
+  function dotCls(d) { return "dot" + (d && d !== "green" ? " dot--" + d : ""); }
+
+  function statusBadge(status, rolledTo) {
+    if (!status) return "";
+    var text = status === "rolled" && rolledTo ? "Rolled → " + rolledTo : (STATUS_LABELS[status] || status);
+    return '<span class="status status--' + esc(status) + '">' + esc(text) + "</span>";
+  }
+
+  function allKRs(q) {
+    return (q.objectives || []).reduce(function (a, o) { return a.concat(o.keyResults || []); }, []);
+  }
+
+  // Badges: use the config's, or derive them from the data.
+  function badges(q) {
+    if (q.badges && q.badges.length) return q.badges;
+    var objs = q.objectives || [], krs = allKRs(q), out = [];
+    if (!objs.length) return [{ dot: "accent", text: "In planning" }];
+    out.push({ text: objs.length + " Objective" + (objs.length === 1 ? "" : "s") + " · " + krs.length + " Key Result" + (krs.length === 1 ? "" : "s") });
+    var c = objs.filter(function (o) { return o.type !== "Aspirational"; }).length, a = objs.length - c;
+    out.push({ text: c + " Committed · " + a + " Aspirational" });
+    var counts = {};
+    krs.forEach(function (k) { if (k.status) counts[k.status] = (counts[k.status] || 0) + 1; });
+    var order = ["green", "yellow", "red", "done", "partial", "rolled", "dropped", "paused", "planned"];
+    var parts = order.filter(function (s) { return counts[s]; }).map(function (s) { return counts[s] + " " + (STATUS_LABELS[s] || s).toLowerCase(); });
+    if (parts.length) out.push({ text: parts.join(" · ") });
+    var scored = krs.filter(function (k) { return typeof k.score === "number"; });
+    if (scored.length === krs.length && krs.length) {
+      out.push({ dot: "green", text: "Quarter average " + (scored.reduce(function (s, k) { return s + k.score; }, 0) / scored.length).toFixed(2) });
+    }
+    return out;
+  }
+
+  function qbar(active) {
+    var btns = QUARTERS.map(function (q) {
+      return '<button type="button" data-q="' + esc(q.id) + '" aria-pressed="' + (q.id === active) + '">' + esc(q.label) + "</button>";
+    }).join("");
+    return '<div class="qbar"><div class="wrap">' + lbl(DATA.company_name ? DATA.company_name + " OKRs" : "OKRs", "qbar__name") +
+      (QUARTERS.length > 1 ? '<div class="qtoggle" role="group" aria-label="Quarter">' + btns + "</div>" : "") +
+      '<span class="qbar__spacer"></span></div></div>';
+  }
+
+  function hero(q) {
+    var h = '<section class="hero"><div class="wrap">' + lbl(q.eyebrow || q.label, "accent") +
+      "<h1>" + esc(DATA.title || "Objectives & Key Results") + "</h1>";
+    if (has(DATA.subtitle)) h += "<p>" + esc(DATA.subtitle) + "</p>";
+    if (has(q.theme)) h += "<p>Theme: <em>" + esc(q.theme) + "</em></p>";
+    h += '<div class="badges">' + badges(q).map(function (b) {
+      return '<span class="badge">' + (b.dot ? '<span class="' + dotCls(b.dot) + '"></span>' : "") + esc(b.text) + "</span>";
+    }).join("") + "</div>";
+    if (q.review) h += review(q.review);
+    return h + "</div></section>";
+  }
+
+  function review(r) {
+    return '<div class="review"><div class="review__top">' + lbl(r.label || "Quarter review") + (r.sub ? lbl(r.sub) : "") + "</div>" +
+      (r.headline ? "<h3>" + esc(r.headline) + "</h3>" : "") +
+      "<ul>" + (r.points || []).map(function (p, i) {
+        return "<li><span>" + String(i + 1).padStart(2, "0") + "</span><span>" + (p.bold ? "<b>" + esc(p.bold) + "</b>" : "") + esc(p.text || "") + "</span></li>";
+      }).join("") + "</ul></div>";
+  }
+
+  function guide() {
+    return '<div class="card guide"><h3 class="label">Scoring guide</h3><p>' +
+      esc(DATA.scoring_blurb || "Committed objectives target 1.0; aspirational objectives target about 0.7, with high variance. Traffic-light status at every check-in; grading at the end of the quarter.") +
+      '</p><div class="guide__grid">' + SCORING_GUIDE.map(function (s) {
+        return '<div class="guide__item"><span class="' + dotCls(s.dot) + '"></span><div><b>' + esc(s.range) + "</b><p>" + esc(s.label) + "</p></div></div>";
+      }).join("") + "</div></div>";
+  }
+
+  function detail(k, v) { return has(v) ? "<div>" + lbl(k) + "<span>" + esc(v) + "</span></div>" : ""; }
+
+  function objectiveCard(o) {
+    var asp = o.type === "Aspirational";
+    var h = '<article class="card"><div class="obj__head"><div class="obj__meta">' + lbl("Objective " + o.id) +
+      (o.type ? lbl(o.type, "obj__type" + (asp ? " obj__type--asp" : "")) : "") + (o.isNew ? lbl("New", "pill-new") : "") +
+      "</div><h3>" + esc(o.title) + "</h3>" +
+      (o.owner ? '<p class="obj__owner">Owner: ' + esc(o.owner) + "</p>" : "") +
+      (o.support ? '<p class="obj__owner">Support: ' + esc(o.support) + "</p>" : "") + "</div><div>";
+    (o.keyResults || []).forEach(function (k) {
+      h += '<div class="kr"><div class="kr__tags">' + lbl("KR " + k.id) + statusBadge(k.status, k.rolledTo) +
+        (k.stretch ? '<span class="status status--stretch">Stretch</span>' : "") + "</div>" +
+        '<p class="kr__text">' + esc(k.text) + '</p><div class="details">' +
+        detail("Due", k.due) + detail("Owner", k.owner) + detail("Start", k.start) + detail("Current", k.current) + detail("Target", k.target) +
+        "</div></div>";
+    });
+    h += "</div>";
+    if (o.note) h += '<div class="why">' + lbl("Why this objective exists") + "<p>" + esc(o.note) + "</p></div>";
+    return h + "</article>";
+  }
+
+  function empty(q) {
+    return '<div class="empty">' + lbl(q.label + " · In planning", "accent") + "<h3>Objectives are being drafted</h3><p>" +
+      esc(q.label) + " OKRs haven't been finalized yet. Once the team sets objectives and key results, they'll appear here.</p></div>";
+  }
+
+  function cell(title, items) {
+    items = Array.isArray(items) ? items : [];
+    return "<div>" + lbl(title) + (items.length ? "<ul>" + items.map(function (i) { return "<li><span>" + esc(i) + "</span></li>"; }).join("") + "</ul>" : '<p class="none">—</p>') + "</div>";
+  }
+
+  function scoreCls(s) { return s >= 0.7 ? "score--green" : s >= 0.4 ? "score--yellow" : "score--red"; }
+
+  function tracker(q) {
+    var cadence = DATA.checkin_cadence || "Monthly";
+    var h = '<section class="band band--surface"><div class="wrap"><div class="sec-head">' + lbl("Tracker", "accent") +
+      "<h2>" + esc(cadence) + " Check-ins &amp; Grading</h2><p>" +
+      esc(DATA.checkin_blurb || "Full-team review at every check-in. Snap progress, surface blockers, set actions and owners for the next cycle.") + "</p></div>";
+    var chks = q.checkins || [];
+    if (chks.length) {
+      h += '<div class="card mb"><div class="panel__head">' + lbl(cadence + " check-in log — " + q.label) + "</div><div>";
+      chks.forEach(function (c) {
+        var logged = (c.changed || []).length || (c.blockers || []).length || (c.actions || []).length;
+        h += '<div class="chk"><div class="chk__top">' + lbl(c.month || c.date || c.week) +
+          (logged ? '<span class="status status--green">Logged</span>' : '<span class="status status--upcoming">Upcoming</span>') + "</div>" +
+          (c.note ? '<p class="chk__note">' + esc(c.note) + "</p>" : "") +
+          (logged ? '<div class="chk__grid">' + cell("What changed", c.changed) + cell("Blockers", c.blockers) + cell("Actions / owners", c.actions) + "</div>" : "") +
+          "</div>";
+      });
+      h += "</div></div>";
+    }
+    var objs = q.objectives || [];
+    if (objs.length) {
+      h += '<div class="card"><div class="panel__head">' + lbl("End-of-quarter grading — " + q.label) +
+        "<p>Score each KR 0.0–1.0 against evidence. Committed OKRs target 1.0; anything less requires explanation.</p></div>" +
+        '<div class="scroll-x"><table class="grade"><thead><tr><th>Key result</th><th style="width:96px">Owner</th><th class="c" style="width:80px">Score</th><th>Evidence / notes</th></tr></thead><tbody>';
+      objs.forEach(function (o) {
+        var krs = o.keyResults || [], sc = krs.filter(function (k) { return typeof k.score === "number"; });
+        var avg = sc.length ? sc.reduce(function (s, k) { return s + k.score; }, 0) / sc.length : null;
+        h += '<tr class="obj"><td colspan="4">Objective ' + esc(o.id) + " — " + esc(o.title) + "</td></tr>";
+        krs.forEach(function (k) {
+          var n = typeof k.score === "number";
+          h += "<tr><td>" + lbl("KR " + k.id) + " " + esc(k.text) + '</td><td class="owner">' + esc(k.owner || "") +
+            '</td><td class="c"><span class="score ' + (n ? scoreCls(k.score) : "") + '">' + (n ? k.score.toFixed(1) : "—") +
+            '</span></td><td class="ev">' + esc(k.evidence || "—") + "</td></tr>";
+        });
+        h += '<tr class="avg"><td colspan="2" class="lbl">' + lbl("Objective " + o.id + " average") + '</td><td class="c">' + (avg === null ? "—" : avg.toFixed(2)) + "</td><td></td></tr>";
+      });
+      h += "</tbody></table></div></div>";
+    }
+    return h + "</div></section>";
+  }
+
+  function audit(a) {
+    var h = '<section class="band rule"><div class="wrap"><div class="sec-head">' + lbl(a.eyebrow || "Independent review", "accent") +
+      "<h2>" + esc(a.title || "The Doerr Audit") + "</h2>" + (a.subtitle ? "<p>" + esc(a.subtitle) + "</p>" : "") + "</div>";
+    if (a.verdict) h += '<div class="verdict">' + lbl("Overall verdict") + "<p>" + esc(a.verdict) + "</p></div>";
+    h += '<div class="stack">' + (a.objectives || []).map(function (o) {
+      return '<article class="card"><div class="aobj__head"><div>' + lbl("Objective " + o.id) + (o.meta ? "<small>" + esc(o.meta) + "</small>" : "") +
+        "</div><h3>" + esc(o.title) + '</h3></div><div class="aobj__body">' +
+        (o.intro ? '<p class="aobj__intro">' + esc(o.intro) + "</p>" : "") +
+        (o.krs || []).map(function (k) {
+          return '<div class="akr">' + lbl("KR " + k.id) + (k.title ? "<b>" + esc(k.title) + "</b>" : "") + "<p>" + esc(k.commentary) + "</p></div>";
+        }).join("") +
+        (o.flag ? '<div class="flag">' + lbl("Flag") + "<p>" + esc(o.flag) + "</p></div>" : "") + "</div></article>";
+    }).join("") + "</div>";
+    if ((a.getsRight || []).length || (a.watch || []).length) {
+      h += '<div class="lists"><div class="good">' + lbl("What this OKR set gets right") + "<ul>" + (a.getsRight || []).map(function (i) { return "<li><span>" + esc(i) + "</span></li>"; }).join("") +
+        '</ul></div><div class="watch">' + lbl("What to watch") + "<ul>" + (a.watch || []).map(function (i) { return "<li><span>" + esc(i) + "</span></li>"; }).join("") + "</ul></div></div>";
+    }
+    if (a.closing) h += '<p class="closing">' + esc(a.closing) + "</p>";
+    return h + "</div></section>";
+  }
+
+  function currentQuarterId() {
+    var hash = location.hash.replace("#", "");
+    if (QUARTERS.some(function (q) { return q.id === hash; })) return hash;
+    if (DATA.default_quarter && QUARTERS.some(function (q) { return q.id === DATA.default_quarter; })) return DATA.default_quarter;
+    var now = new Date(), id = "q" + (Math.floor(now.getMonth() / 3) + 1) + "-" + now.getFullYear();
+    if (QUARTERS.some(function (q) { return q.id === id; })) return id;
+    return QUARTERS.length ? QUARTERS[QUARTERS.length - 1].id : null;
+  }
+
+  function render(id) {
+    var q = QUARTERS.filter(function (x) { return x.id === id; })[0];
+    if (!q) { app.innerHTML = '<div class="wrap" style="padding:96px 24px">' + empty({ label: "This quarter" }) + "</div>"; return; }
+    document.title = (DATA.company_name ? DATA.company_name + " · " : "") + q.label + " OKRs";
+    var objs = q.objectives || [];
+    app.innerHTML = qbar(q.id) + hero(q) + '<div class="rule"></div>' +
+      '<section class="band"><div class="wrap"><div class="stack">' + guide() + (objs.length ? objs.map(objectiveCard).join("") : empty(q)) + "</div></div></section>" +
+      '<div class="rule"></div>' + tracker(q) + (q.audit ? audit(q.audit) : "") +
+      '<footer><div class="wrap">' + lbl((DATA.company_name ? DATA.company_name + " · " : "") + q.label + (DATA.footer_note ? " · " + DATA.footer_note : "")) + "</div></footer>";
+  }
+
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest(".qtoggle button");
+    if (!b) return;
+    history.replaceState(null, "", "#" + b.dataset.q);
+    render(b.dataset.q);
+    var t = app.querySelector('.qtoggle button[data-q="' + b.dataset.q + '"]');
+    if (t) t.focus();
+  });
+  window.addEventListener("hashchange", function () { render(currentQuarterId()); });
+  render(currentQuarterId());
+})();
+</script>
+</body>
+</html>
