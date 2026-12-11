@@ -33,27 +33,27 @@ Every session ends with tangible artifacts, not just advice:
 
 ### Claude.ai (personal)
 
-1. Download [`doerr-bot.skill`](https://github.com/buildwithtandem/doerr-bot/releases/latest/download/doerr-bot.skill) from the latest release
+1. Download [`doerr-bot.skill`](https://github.com/darrellwhitelaw/doerr-bot/releases/latest/download/doerr-bot.skill) from the latest release
 2. Go to **Settings → Customize → Skills**
 3. Click **Add Skill** and upload the file
 
 ### Claude.ai (organization-wide)
 
-1. Download [`doerr-bot.skill`](https://github.com/buildwithtandem/doerr-bot/releases/latest/download/doerr-bot.skill) from the latest release
+1. Download [`doerr-bot.skill`](https://github.com/darrellwhitelaw/doerr-bot/releases/latest/download/doerr-bot.skill) from the latest release
 2. Go to **Settings → Organization → Skills**
 3. Upload — it will appear for all users automatically
 
 ### Claude Code
 
 ```bash
-git clone https://github.com/buildwithtandem/doerr-bot.git
+git clone https://github.com/darrellwhitelaw/doerr-bot.git
 cp -r doerr-bot/doerr-bot ~/.claude/skills/doerr-bot
 ```
 
 ### Manual install from source
 
 ```bash
-git clone https://github.com/buildwithtandem/doerr-bot.git
+git clone https://github.com/darrellwhitelaw/doerr-bot.git
 cd doerr-bot
 zip -r doerr-bot.skill doerr-bot/
 # Upload doerr-bot.skill to Claude via Settings → Customize → Skills
